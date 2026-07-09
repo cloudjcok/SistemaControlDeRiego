@@ -1,0 +1,37 @@
+{% extends 'monitoreo/base.html' %}
+{% block titulo %}Configuracion - Riego Automatico{% endblock %}
+
+{% block contenido %}
+<h2 class="text-lg text-gray-400 mb-4">Configuracion del sistema</h2>
+
+<form method="post" class="bg-gray-900 border border-gray-800 rounded-xl p-6 max-w-lg space-y-5">
+  {% csrf_token %}
+
+  <div>
+    <label class="text-sm text-gray-400 block mb-1">Umbral de humedad del suelo</label>
+    <input type="number" name="umbral_humedad_suelo" value="{{ config.umbral_humedad_suelo }}"
+           class="w-full bg-gray-800 rounded px-3 py-2">
+    <p class="text-xs text-gray-500 mt-1">Si la lectura del suelo es menor a este valor, se considera "seco".</p>
+  </div>
+
+  <div>
+    <label class="text-sm text-gray-400 block mb-1">Umbral de nivel de agua</label>
+    <input type="number" name="umbral_nivel_agua" value="{{ config.umbral_nivel_agua }}"
+           class="w-full bg-gray-800 rounded px-3 py-2">
+    <p class="text-xs text-gray-500 mt-1">Si el nivel de agua es menor a este valor, se considera "tanque bajo".</p>
+  </div>
+
+  <div>
+    <label class="text-sm text-gray-400 block mb-1">Intervalo de actualizacion (milisegundos)</label>
+    <input type="number" name="intervalo_actualizacion" value="{{ config.intervalo_actualizacion }}"
+           class="w-full bg-gray-800 rounded px-3 py-2">
+  </div>
+
+  <div class="flex items-center gap-2">
+    <input type="checkbox" name="modo_manual" id="modo_manual" {% if config.modo_manual %}checked{% endif %}>
+    <label for="modo_manual" class="text-sm text-gray-300">Modo manual (desactiva el riego automatico)</label>
+  </div>
+
+  <button class="bg-green-700 hover:bg-green-600 px-5 py-2 rounded text-sm">Guardar configuracion</button>
+</form>
+{% endblock %}

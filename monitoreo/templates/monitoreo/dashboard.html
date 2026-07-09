@@ -1,0 +1,161 @@
+{% extends 'monitoreo/base.html' %}
+{% block titulo %}Dashboard - Riego Automatico{% endblock %}
+
+{% block contenido %}
+<h2 class="text-lg text-gray-400 mb-4">Panel de monitoreo (tiempo real)</h2>
+
+<div id="alertas" class="mb-6 space-y-2">
+  {% for a in alertas %}
+    <div class="px-4 py-2 rounded border 
+      {% if a.tipo == 'critico' %} bg-red-900/40 border-red-700 
+      {% elif a.tipo == 'advertencia' %} bg-yellow-900/40 border-yellow-700 
+      {% else %} bg-green-900/40 border-green-700 {% endif %}">
+      {{ a.icono }} {{ a.mensaje }}
+    </div>
+  {% endfor %}
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+  <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+    <p class="text-sm text-gray-400">🌱 Humedad del suelo</p>
+    <p id="valor-suelo" class="text-3xl font-bold mt-2">{{ lectura.humedad_suelo|default:"--" }}</p>
+  </div>
+  <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+    <p class="text-sm text-gray-400">🚰 Nivel de agua</p>
+    <p id="valor-agua" class="text-3xl font-bold mt-2">{{ lectura.nivel_agua|default:"--" }}</p>
+  </div>
+  <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+    <p class="text-sm text-gray-400">🌡 Temperatura</p>
+    <p id="valor-temp" class="text-3xl font-bold mt-2">{{ lectura.temperatura|default:"--" }}°C</p>
+  </div>
+  <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+    <p class="text-sm text-gray-400">💧 Humedad ambiente</p>
+    <p id="valor-humamb" class="text-3xl font-bold mt-2">{{ lectura.humedad_ambiente|default:"--" }}%</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+  <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+    <p class="text-sm text-gray-400">⚙ Estado de la bomba</p>
+    <p id="valor-bomba" class="text-2xl font-bold mt-2">
+      {% if lectura.bomba_encendida %}🟢 Encendida{% else %}⚪ Apagada{% endif %}
+    </p>
+  </div>
+  <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+    <p class="text-sm text-gray-400">🕒 Última lectura</p>
+    <p id="valor-fecha" class="text-2xl font-bold mt-2">{{ lectura.fecha_hora|date:"d/m/Y H:i:s"|default:"Sin datos" }}</p>
+  </div>
+</div>
+
+<div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
+  <p class="text-sm text-gray-400 mb-2">Últimas mediciones</p>
+  <canvas id="grafica" height="90"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById("grafica");
+
+const grafica = new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: {{ labels_grafica|safe }},
+        datasets: [
+            {
+                label: "Humedad suelo",
+                data: {{ datos_suelo|safe }},
+                borderColor: "#4ade80",
+                tension: 0.3
+            },
+            {
+                label: "Nivel agua",
+                data: {{ datos_agua|safe }},
+                borderColor: "#60a5fa",
+                tension: 0.3
+            },
+            {
+                label: "Temperatura",
+                data: {{ datos_temp|safe }},
+                borderColor: "#f87171",
+                tension: 0.3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        animation: false,
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#e5e7eb"
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: "#9ca3af" }
+            },
+            y: {
+                ticks: { color: "#9ca3af" }
+            }
+        }
+    }
+});
+
+//========================
+// Dashboard
+//========================
+
+async function actualizarDashboard(){
+    try {
+        const respuesta = await fetch("{% url 'api_ultima_lectura' %}",{ cache:"no-store" });
+        const data = await respuesta.json();
+
+        if(!data.hay_datos) return;
+
+        document.getElementById("valor-suelo").innerText = data.humedad_suelo;
+        document.getElementById("valor-agua").innerText = data.nivel_agua;
+        document.getElementById("valor-temp").innerText = data.temperatura + "°C";
+        document.getElementById("valor-humamb").innerText = data.humedad_ambiente + "%";
+
+        document.getElementById("valor-bomba").innerText = data.bomba_encendida ? "🟢 Encendida" : "⚪ Apagada";
+
+        if(data.fecha_hora){
+            document.getElementById("valor-fecha").innerText = data.fecha_hora;
+        }
+
+        let htmlAlertas = "";
+        data.alertas.forEach(a => {
+            let color = "bg-green-900/40 border-green-700";
+            if(a.tipo === "critico") color = "bg-red-900/40 border-red-700";
+            else if(a.tipo === "advertencia") color = "bg-yellow-900/40 border-yellow-700";
+
+            htmlAlertas += `
+                <div class="px-4 py-2 rounded border ${color}">
+                    ${a.icono} ${a.mensaje}
+                </div>
+            `;
+        });
+        document.getElementById("alertas").innerHTML = htmlAlertas;
+
+        const graf = await fetch("{% url 'api_grafica' %}",{ cache:"no-store" });
+        const g = await graf.json();
+
+        if(g.labels){
+            grafica.data.labels = g.labels;
+            grafica.data.datasets[0].data = g.datos_suelo;
+            grafica.data.datasets[1].data = g.datos_agua;
+            grafica.data.datasets[2].data = g.datos_temp;
+            grafica.update();
+        }
+    } catch(error) {
+        console.log("Error actualizando dashboard:", error);
+    }
+}
+
+// Primera actualización inmediata
+actualizarDashboard();
+// Luego cada 2 segundos
+setInterval(actualizarDashboard, 2000);
+
+</script>
+{% endblock %}

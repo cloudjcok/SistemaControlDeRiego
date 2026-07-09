@@ -1,0 +1,48 @@
+{% extends 'monitoreo/base.html' %}
+{% block titulo %}Historial - Riego Automatico{% endblock %}
+
+{% block contenido %}
+<h2 class="text-lg text-gray-400 mb-4">Historial de lecturas</h2>
+
+<form method="get" class="flex flex-wrap gap-3 items-end mb-6 bg-gray-900 border border-gray-800 rounded-xl p-4">
+  <div>
+    <label class="text-sm text-gray-400 block mb-1">Desde</label>
+    <input type="date" name="desde" value="{{ fecha_desde }}" class="bg-gray-800 rounded px-3 py-2 text-sm">
+  </div>
+  <div>
+    <label class="text-sm text-gray-400 block mb-1">Hasta</label>
+    <input type="date" name="hasta" value="{{ fecha_hasta }}" class="bg-gray-800 rounded px-3 py-2 text-sm">
+  </div>
+  <button class="bg-green-700 hover:bg-green-600 px-4 py-2 rounded text-sm">Filtrar</button>
+  <a href="{% url 'historial' %}" class="text-sm text-gray-400 hover:text-white">Limpiar</a>
+</form>
+
+<div class="overflow-x-auto bg-gray-900 border border-gray-800 rounded-xl">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-gray-800 text-gray-400">
+      <tr>
+        <th class="px-4 py-2">Fecha</th>
+        <th class="px-4 py-2">Suelo</th>
+        <th class="px-4 py-2">Agua</th>
+        <th class="px-4 py-2">Temp.</th>
+        <th class="px-4 py-2">Humedad</th>
+        <th class="px-4 py-2">Bomba</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for l in lecturas %}
+      <tr class="border-t border-gray-800">
+        <td class="px-4 py-2">{{ l.fecha_hora|date:"d/m/Y H:i:s" }}</td>
+        <td class="px-4 py-2">{{ l.humedad_suelo }}</td>
+        <td class="px-4 py-2">{{ l.nivel_agua }}</td>
+        <td class="px-4 py-2">{{ l.temperatura }}°C</td>
+        <td class="px-4 py-2">{{ l.humedad_ambiente }}%</td>
+        <td class="px-4 py-2">{% if l.bomba_encendida %}🟢 ON{% else %}⚪ OFF{% endif %}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="px-4 py-6 text-center text-gray-500">No hay lecturas registradas todavia.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

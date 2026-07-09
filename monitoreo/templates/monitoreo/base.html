@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block titulo %}Sistema de Riego Automatico{% endblock %}</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  body { background:#0f1115; color:#e5e7eb; }
+</style>
+</head>
+<body class="min-h-screen">
+  <nav class="bg-gray-900 border-b border-gray-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-xl font-bold text-green-400">🌱 Sistema de Riego Automatico</h1>
+    <div class="space-x-4 text-sm">
+      <a href="{% url 'dashboard' %}" class="hover:text-green-400 transition-colors">Dashboard</a>
+      <a href="{% url 'historial' %}" class="hover:text-green-400 transition-colors">Historial</a>
+      <a href="{% url 'configuracion' %}" class="hover:text-green-400 transition-colors">Configuracion</a>
+    </div>
+  </nav>
+
+  <main class="p-6 max-w-6xl mx-auto">
+    {% if messages %}
+      {% for m in messages %}
+        <div class="mb-4 px-4 py-2 rounded bg-green-900/40 border border-green-700 text-green-200">
+          {{ m }}
+        </div>
+      {% endfor %}
+    {% endif %}
+    
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>
