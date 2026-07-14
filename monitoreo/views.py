@@ -81,8 +81,8 @@ def calcular_alertas(lectura, config, estado):
         if lectura.humedad_suelo <= config.umbral_humedad_suelo:
             alertas.append({
                 "tipo": "advertencia",
-                "icono": "🟡",
-                "mensaje": "Suelo muy seco."
+                "icono": "🟢",
+                "mensaje": "Suelo muy humedo."
             })
 
     if not alertas:

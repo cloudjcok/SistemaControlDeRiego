@@ -17,88 +17,151 @@
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
   <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
-    <p class="text-sm text-gray-400">🌱 Humedad del suelo</p>
+    <p class="text-sm text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4.5-2-7-5.2-7-9.2C5 7.6 8 4 12 3c4 1 7 4.6 7 8.8 0 4-2.5 7.2-7 9.2Z"/><path d="M12 21V9"/></svg>
+      Humedad del suelo
+    </p>
     <p id="valor-suelo" class="text-3xl font-bold mt-2">{{ lectura.humedad_suelo|default:"--" }}</p>
   </div>
   <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
-    <p class="text-sm text-gray-400">🚰 Nivel de agua</p>
+    <p class="text-sm text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>
+      Nivel de agua
+    </p>
     <p id="valor-agua" class="text-3xl font-bold mt-2">{{ lectura.nivel_agua|default:"--" }}</p>
   </div>
   <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
-    <p class="text-sm text-gray-400">🌡 Temperatura</p>
+    <p class="text-sm text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0Z"/></svg>
+      Temperatura
+    </p>
     <p id="valor-temp" class="text-3xl font-bold mt-2">{{ lectura.temperatura|default:"--" }}°C</p>
   </div>
   <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
-    <p class="text-sm text-gray-400">💧 Humedad ambiente</p>
+    <p class="text-sm text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+      Humedad ambiente
+    </p>
     <p id="valor-humamb" class="text-3xl font-bold mt-2">{{ lectura.humedad_ambiente|default:"--" }}%</p>
   </div>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
   <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
-    <p class="text-sm text-gray-400">⚙ Estado de la bomba</p>
-    <p id="valor-bomba" class="text-2xl font-bold mt-2">
-      {% if lectura.bomba_encendida %}🟢 Encendida{% else %}⚪ Apagada{% endif %}
+    <p class="text-sm text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      Estado de la bomba
+    </p>
+    <p class="text-2xl font-bold mt-2 flex items-center gap-2">
+      <span id="bomba-dot" class="w-2.5 h-2.5 rounded-full {% if lectura.bomba_encendida %}bg-green-400{% else %}bg-gray-600{% endif %}"></span>
+      <span id="valor-bomba">{% if lectura.bomba_encendida %}Encendida{% else %}Apagada{% endif %}</span>
     </p>
   </div>
   <div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
-    <p class="text-sm text-gray-400">🕒 Última lectura</p>
+    <p class="text-sm text-gray-400 flex items-center gap-2">
+      <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      Última lectura
+    </p>
     <p id="valor-fecha" class="text-2xl font-bold mt-2">{{ lectura.fecha_hora|date:"d/m/Y H:i:s"|default:"Sin datos" }}</p>
   </div>
 </div>
 
-<div class="bg-gray-900 rounded-xl p-4 border border-gray-800">
-  <p class="text-sm text-gray-400 mb-2">Últimas mediciones</p>
-  <canvas id="grafica" height="90"></canvas>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+  <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+    <p class="text-sm text-gray-400 mb-3 flex items-center gap-2">
+      <svg class="w-4 h-4 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4.5-2-7-5.2-7-9.2C5 7.6 8 4 12 3c4 1 7 4.6 7 8.8 0 4-2.5 7.2-7 9.2Z"/><path d="M12 21V9"/></svg>
+      Humedad del suelo
+    </p>
+    <div class="relative w-full h-64 md:h-72">
+      <canvas id="graficaSuelo"></canvas>
+    </div>
+  </div>
+  <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+    <p class="text-sm text-gray-400 mb-3 flex items-center gap-2">
+      <svg class="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg>
+      Nivel de agua
+    </p>
+    <div class="relative w-full h-64 md:h-72">
+      <canvas id="graficaAgua"></canvas>
+    </div>
+  </div>
+  <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
+    <p class="text-sm text-gray-400 mb-3 flex items-center gap-2">
+      <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0Z"/></svg>
+      Temperatura
+    </p>
+    <div class="relative w-full h-64 md:h-72">
+      <canvas id="graficaTemp"></canvas>
+    </div>
+  </div>
 </div>
 
 <script>
-const ctx = document.getElementById("grafica");
+// ==========================================
+// CONFIGURACIÓN COMÚN PARA LAS GRÁFICAS
+// ==========================================
+const opcionesComunes = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: false,
+    plugins: {
+        legend: { display: false }
+    },
+    scales: {
+        x: { ticks: { color: "#9ca3af" } },
+        y: { ticks: { color: "#9ca3af" } }
+    }
+};
 
-const grafica = new Chart(ctx, {
+// 1. Gráfica de Suelo
+const ctxSuelo = document.getElementById("graficaSuelo");
+const graficaSuelo = new Chart(ctxSuelo, {
     type: "line",
     data: {
         labels: {{ labels_grafica|safe }},
-        datasets: [
-            {
-                label: "Humedad suelo",
-                data: {{ datos_suelo|safe }},
-                borderColor: "#4ade80",
-                tension: 0.3
-            },
-            {
-                label: "Nivel agua",
-                data: {{ datos_agua|safe }},
-                borderColor: "#60a5fa",
-                tension: 0.3
-            },
-            {
-                label: "Temperatura",
-                data: {{ datos_temp|safe }},
-                borderColor: "#f87171",
-                tension: 0.3
-            }
-        ]
+        datasets: [{
+            data: {{ datos_suelo|safe }},
+            borderColor: "#4ade80",
+            backgroundColor: "#4ade8020",
+            fill: true,
+            tension: 0.3
+        }]
     },
-    options: {
-        responsive: true,
-        animation: false,
-        plugins: {
-            legend: {
-                labels: {
-                    color: "#e5e7eb"
-                }
-            }
-        },
-        scales: {
-            x: {
-                ticks: { color: "#9ca3af" }
-            },
-            y: {
-                ticks: { color: "#9ca3af" }
-            }
-        }
-    }
+    options: opcionesComunes
+});
+
+// 2. Gráfica de Agua
+const ctxAgua = document.getElementById("graficaAgua");
+const graficaAgua = new Chart(ctxAgua, {
+    type: "line",
+    data: {
+        labels: {{ labels_grafica|safe }},
+        datasets: [{
+            data: {{ datos_agua|safe }},
+            borderColor: "#60a5fa",
+            backgroundColor: "#60a5fa20",
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: opcionesComunes
+});
+
+// 3. Gráfica de Temperatura
+const ctxTemp = document.getElementById("graficaTemp");
+const graficaTemp = new Chart(ctxTemp, {
+    type: "line",
+    data: {
+        labels: {{ labels_grafica|safe }},
+        datasets: [{
+            data: {{ datos_temp|safe }},
+            borderColor: "#f87171",
+            backgroundColor: "#f8717120",
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: opcionesComunes
 });
 
 //========================
@@ -117,7 +180,8 @@ async function actualizarDashboard(){
         document.getElementById("valor-temp").innerText = data.temperatura + "°C";
         document.getElementById("valor-humamb").innerText = data.humedad_ambiente + "%";
 
-        document.getElementById("valor-bomba").innerText = data.bomba_encendida ? "🟢 Encendida" : "⚪ Apagada";
+        document.getElementById("valor-bomba").innerText = data.bomba_encendida ? "Encendida" : "Apagada";
+        document.getElementById("bomba-dot").className = "w-2.5 h-2.5 rounded-full " + (data.bomba_encendida ? "bg-green-400" : "bg-gray-600");
 
         if(data.fecha_hora){
             document.getElementById("valor-fecha").innerText = data.fecha_hora;
@@ -127,7 +191,7 @@ async function actualizarDashboard(){
         data.alertas.forEach(a => {
             let color = "bg-green-900/40 border-green-700";
             if(a.tipo === "critico") color = "bg-red-900/40 border-red-700";
-            else if(a.tipo === "advertencia") color = "bg-yellow-900/40 border-yellow-700";
+            else if(a.tipo === "advertencia") color = "bg-green-900/40 border-green-700";
 
             htmlAlertas += `
                 <div class="px-4 py-2 rounded border ${color}">
@@ -141,11 +205,17 @@ async function actualizarDashboard(){
         const g = await graf.json();
 
         if(g.labels){
-            grafica.data.labels = g.labels;
-            grafica.data.datasets[0].data = g.datos_suelo;
-            grafica.data.datasets[1].data = g.datos_agua;
-            grafica.data.datasets[2].data = g.datos_temp;
-            grafica.update();
+            graficaSuelo.data.labels = g.labels;
+            graficaSuelo.data.datasets[0].data = g.datos_suelo;
+            graficaSuelo.update();
+
+            graficaAgua.data.labels = g.labels;
+            graficaAgua.data.datasets[0].data = g.datos_agua;
+            graficaAgua.update();
+
+            graficaTemp.data.labels = g.labels;
+            graficaTemp.data.datasets[0].data = g.datos_temp;
+            graficaTemp.update();
         }
     } catch(error) {
         console.log("Error actualizando dashboard:", error);
